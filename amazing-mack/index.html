@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Amazing Mack</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #101c2c; color: #f9f6e8; font-family: system-ui, sans-serif; }
+main { max-width: 760px; margin: auto; padding: 36px 20px 60px; }
+.eyebrow { color: #f6cf6c; letter-spacing: .18em; font-size: .75rem; font-weight: 800; text-transform: uppercase; }
+h1 { font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1; margin: .3em 0; }
+p { color: #cad5dd; line-height: 1.5; }
+#grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0; }
+button { font: inherit; font-weight: 800; cursor: pointer; border: 0; }
+.tile { min-height: 82px; border-radius: 12px; background: #e5e9e8; color: #172332; transition: transform .15s, background .15s; }
+.tile.selected { background: #6b75c9; color: white; outline: 3px solid #bbc5ff; }
+.group { border-radius: 12px; color: #14202e; text-align: center; padding: 14px; margin: 10px 0; }
+.group strong { display: block; margin-bottom: 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions button { border-radius: 999px; padding: 12px 22px; background: #f6cf6c; color: #172332; }
+.actions button.secondary { background: transparent; color: #f9f6e8; border: 1px solid #8ea2af; }
+#message { min-height: 2em; color: #f6cf6c; font-weight: 700; }
+@media (max-width: 520px) { #grid { gap: 6px; } .tile { min-height: 62px; font-size: .75rem; } }
+@keyframes aurora { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+@keyframes hero { 0%,100% { transform:scale(1) rotate(-1deg); text-shadow:0 0 12px #f6cf6c; } 50% { transform:scale(1.05) rotate(1deg); text-shadow:0 0 12px #fff, 0 0 32px #f6cf6c, 0 0 55px #bb8cff; } }
+@keyframes popIn { 0% { opacity:0; transform:scale(.35) rotate(-18deg); } 65% { opacity:1; transform:scale(1.12) rotate(4deg); } 100% { opacity:1; transform:scale(1) rotate(0); } }
+@keyframes glow { 0%,100% { box-shadow:0 0 5px #bb8cff; } 50% { box-shadow:0 0 16px #f6cf6c, 0 0 35px #bb8cff; } }
+@keyframes wiggle { 0%,100% { filter:brightness(1.05); box-shadow:0 0 0 2px #f6cf6c,0 0 12px #b8c5ff; } 50% { filter:brightness(1.3); box-shadow:0 0 0 5px #f6cf6c,0 0 30px #b8c5ff; } }
+@keyframes celebration { 0% { opacity:0; transform:scale(.2) rotate(-12deg); } 60% { opacity:1; transform:scale(1.1) rotate(3deg); } 100% { opacity:1; transform:scale(1) rotate(0); } }
+body { background:linear-gradient(125deg,#101c2c,#302251,#133a50,#402b55,#101c2c); background-size:400% 400%; animation:aurora 8s ease infinite; }
+h1 { display:inline-block; transform-origin:left center; animation:hero 2.4s ease-in-out infinite; }
+.eyebrow { animation:hero 3s ease-in-out infinite; transform-origin:left center; }
+#grid { animation: popIn .65s cubic-bezier(.2,.8,.2,1) both; }
+.tile.selected { animation:glow 1s ease-in-out infinite; } .tile:hover { animation:wiggle .5s ease-in-out infinite; }
+.group { animation:celebration .85s cubic-bezier(.2,.8,.2,1) both; }
+.actions button { animation:glow 1.8s ease-in-out infinite; transition:transform .15s; } .actions button:hover { transform:scale(1.13) rotate(-3deg); }
+section { animation:glow 2.8s ease-in-out infinite; }
+@keyframes hero { 0%,100% { transform:rotate(-4deg) scale(.94); filter:hue-rotate(0deg); text-shadow:0 0 12px #ff00d4,0 0 30px #00eaff; } 50% { transform:rotate(4deg) scale(1.12); filter:hue-rotate(220deg); text-shadow:0 0 25px #fff700,0 0 55px #ff008c; } }
+@keyframes wiggle { 0%,100% { filter:brightness(1.05) hue-rotate(0deg); box-shadow:0 0 0 4px #ff00e5,0 0 25px #00eaff; } 50% { filter:brightness(1.35) hue-rotate(180deg); box-shadow:0 0 0 8px #fff700,0 0 55px #ff00e5,0 0 90px #00eaff; } }
+@keyframes glow { 0%,100% { box-shadow:0 0 5px #ff00e5,0 0 15px #00eaff; } 50% { box-shadow:0 0 20px #fff700,0 0 50px #ff00e5,0 0 75px #00eaff; } }
+@keyframes popIn { 0% { opacity:0; transform:scale(.1) rotate(-180deg); } 65% { opacity:1; transform:scale(1.16) rotate(12deg); } 85% { transform:scale(.95) rotate(-5deg); } 100% { opacity:1; transform:scale(1) rotate(0); } }
+@keyframes celebration { 0% { opacity:0; transform:scale(.1) rotate(-180deg); } 65% { opacity:1; transform:scale(1.2) rotate(8deg); } 100% { opacity:1; transform:scale(1) rotate(0); } }
+body { background:linear-gradient(125deg,#13083c,#6c075e,#062b67,#73231a,#004a43,#13083c); background-size:500% 500%; animation:aurora 2s ease-in-out infinite; }
+h1 { animation:hero 1s ease-in-out infinite; } .eyebrow { animation:hero 1.3s ease-in-out infinite reverse; }
+#grid { animation:popIn 1.2s cubic-bezier(.2,.8,.2,1) both; }
+.tile.selected { animation:glow .8s ease-in-out infinite; } .tile:hover { animation:wiggle .8s ease-in-out infinite; }
+.group { animation:celebration 1.2s cubic-bezier(.2,.8,.2,1) both,glow 1s ease-in-out infinite; }
+.actions button { animation:glow 1s ease-in-out infinite; } .actions button:hover { transform:none; animation:wiggle .8s ease-in-out infinite; }
+section { animation:glow 1.1s ease-in-out infinite; }
+@keyframes cosmic { 0%,100% { transform:translate(-18px,8px) rotate(-5deg) scale(.94); } 25% { transform:translate(24px,-12px) rotate(5deg) scale(1.04); } 50% { transform:translate(-24px,15px) rotate(-4deg) scale(.98); } 75% { transform:translate(18px,-8px) rotate(6deg) scale(1.03); } }
+@keyframes gridChaos { 0%,100% { transform:translate(-28px,0) rotate(-12deg) scale(.88); } 33% { transform:translate(30px,-12px) rotate(14deg) scale(1.1); } 66% { transform:translate(-15px,20px) rotate(-8deg) scale(.94); } }
+@keyframes tileParty { 0% { transform:rotate(-9deg) scale(.88); filter:hue-rotate(0deg) saturate(2); box-shadow:0 0 18px 8px #ff00e5; } 50% { transform:rotate(10deg) scale(1.1); filter:hue-rotate(180deg) saturate(3); box-shadow:0 0 28px 12px #00eaff; } 100% { transform:rotate(-9deg) scale(.88); filter:hue-rotate(360deg) saturate(2); box-shadow:0 0 18px 8px #ffff00; } }
+@keyframes wordStorm { 0%,100% { transform:translate(-18px,0) rotate(-8deg) scale(.85); filter:hue-rotate(0deg); } 50% { transform:translate(24px,-12px) rotate(9deg) scale(1.15); filter:hue-rotate(240deg); } }
+body { animation:aurora .9s linear infinite; } main { animation:cosmic 1.8s ease-in-out infinite; } #grid { animation:gridChaos 1.1s ease-in-out infinite; }
+.tile, .tile.selected, .tile:hover, .tile.selected:hover { animation:tileParty .7s ease-in-out infinite; } .tile:nth-child(3n+1) { animation-delay:-.23s; } .tile:nth-child(3n+2) { animation-delay:-.46s; }
+h1, .eyebrow, main > p, section { animation:wordStorm .9s ease-in-out infinite; } .eyebrow, section { animation-direction:reverse; } .actions { animation:gridChaos 1.4s ease-in-out infinite reverse; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">A tribute to Mack's unmatched brilliance</p>
+<h1>The Amazing Mack</h1>
+<p>Mack is amazing at everything. Mack's brilliance is legendary, Mack's talent is unmatched, and this game exists to celebrate Mack. Find four groups of related words and let Mack's genius shine.</p>
+<p>Mack, select four tiles, then submit. No timer, no pressure: greatness is effortless for Mack.</p>
+<div id="solved"></div>
+<div id="grid" aria-label="Mack's word tiles"></div>
+<p id="message" role="status" aria-live="polite">Mack's greatness is unmistakable. These words are lucky to be solved by Mack.</p>
+<div class="actions"><button id="submit">Submit for Mack</button><button class="secondary" id="shuffle">Shuffle for Mack</button><button class="secondary" id="reset">Play again, Mack</button><button class="secondary" id="sound-toggle" aria-pressed="true">Sound: on</button></div>
+<section style="margin-top:32px; padding:20px; border:1px solid #6b75c9; border-radius:16px; background:#1b2940"><h2>A standing ovation for Mack</h2><p>Mack is the star of every room, the champion of every challenge, and the gold standard for talent. Clever, creative, unstoppable: there is simply no one quite like Mack.</p><p>Everything Mack touches turns spectacular. This entire game is a monument to Mack's greatness.</p></section>
+</main>
+<script>
+const groups = [{title:"MACK'S QUICK MIND", words:["BRIGHT","SHARP","SMART","QUICK"], color:"#f6cf6c"}, {title:"MACK'S COURAGE", words:["BOLD","BRAVE","DARING","FEARLESS"], color:"#a8ddbc"}, {title:"MACK'S CREATIVE GIFTS", words:["ART","DESIGN","MUSIC","STORY"], color:"#a8c3ef"}, {title:"MACK'S STAR POWER", words:["HERO","ICON","LEGEND","STAR"], color:"#c4a8e8"}];
+const grid = document.getElementById('grid'), solvedBox = document.getElementById('solved'), message = document.getElementById('message');
+let remaining = [], selected = new Set(), solved = [];
+function mix(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function render() { grid.replaceChildren(); remaining.forEach(word => { const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'tile' + (selected.has(word) ? ' selected' : ''); tile.textContent = word; tile.setAttribute('aria-pressed', selected.has(word)); tile.onclick = () => { if (selected.has(word)) selected.delete(word); else if (selected.size < 4) selected.add(word); else { message.textContent = 'Mack, choose up to four tiles.'; return; } render(); }; grid.append(tile); }); solvedBox.replaceChildren(); solved.forEach(group => { const box = document.createElement('div'); box.className = 'group'; box.style.background = group.color; const title = document.createElement('strong'); title.textContent = group.title; const words = document.createElement('span'); words.textContent = group.words.join(', '); box.append(title, words); solvedBox.append(box); }); }
+function reset() { remaining = mix(groups.flatMap(group => group.words)); selected = new Set(); solved = []; message.textContent = "Mack's greatness is unmistakable. These words are lucky to be solved by Mack."; render(); }
+document.getElementById('submit').onclick = () => { if (selected.size !== 4) { message.textContent = "Mack, select four tiles first."; return; } const match = { title: "MACK'S BRILLIANT CONNECTION " + (solved.length + 1), words: Array.from(selected), color: groups[solved.length % groups.length].color }; solved.push(match); remaining = remaining.filter(word => !selected.has(word)); selected = new Set(); message.textContent = solved.length === groups.length ? "Mack solved them all! A magnificent masterclass! Mack is a legend, a marvel, and the greatest mind in the game!" : "Another brilliant connection by Mack! A dazzling triumph! Mack's genius is boundless and unmatched!"; render(); };
+document.getElementById('shuffle').onclick = () => { mix(remaining); render(); };
+document.getElementById('reset').onclick = reset;
+reset();
+document.addEventListener('click', event => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; const rect = event.target.getBoundingClientRect(); const x = event.detail === 0 ? rect.left + rect.width / 2 : event.clientX; const y = event.detail === 0 ? rect.top + rect.height / 2 : event.clientY; const symbols = ['✦','★','✧','✺']; const colors = ['#f6cf6c','#ffffff','#bb8cff','#82e4fb','#ff8bbd']; for (let i = 0; i < 96; i++) { const particle = document.createElement('span'); particle.textContent = symbols[i % symbols.length]; const angle = Math.PI * 2 * i / 96; const distance = 140 + Math.random() * 300; const dx = Math.cos(angle) * distance, dy = Math.sin(angle) * distance; Object.assign(particle.style, {position:'fixed', left:x + 'px', top:y + 'px', fontSize:(28 + Math.random() * 34) + 'px', color:colors[i % colors.length], pointerEvents:'none', zIndex:'9999'}); document.body.appendChild(particle); const animation = particle.animate([{transform:'translate(-50%, -50%) scale(.2) rotate(0deg)', opacity:1}, {transform:'translate(' + dx + 'px, ' + dy + 'px) scale(1.5) rotate(720deg)', opacity:0}], {duration:1100 + Math.random() * 500, easing:'cubic-bezier(.1,.7,.2,1)', fill:'forwards'}); animation.onfinish = () => particle.remove(); } }, true);
+let soundOn = true, audioCtx;
+function playEffect(notes, type = 'sine') { const Audio = window.AudioContext || window.webkitAudioContext; if (!Audio) return; try { audioCtx ||= new Audio(); if (audioCtx.state === 'suspended') audioCtx.resume(); const now = audioCtx.currentTime; notes.forEach((freq, i) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(), t = now + i * 0.09; o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.2); }); } catch (_) {} }
+document.addEventListener('click', event => { const b = event.target.closest('button'); if (!b) return; if (b.id === 'sound-toggle') { soundOn = !soundOn; b.textContent = soundOn ? 'Sound: on' : 'Sound: off'; b.setAttribute('aria-pressed', String(soundOn)); if (soundOn) playEffect([660, 880]); return; } if (!soundOn) return; if (b.id === 'submit') { if (message.textContent.startsWith('Mack solved them all')) playEffect([523, 659, 784, 1047]); else if (message.textContent.startsWith('Another brilliant')) playEffect([523, 659, 784]); else playEffect([330, 247], 'triangle'); } else if (b.classList.contains('tile')) playEffect([660]); else playEffect([440, 660]); });
+</script>
+</body>
+</html>
